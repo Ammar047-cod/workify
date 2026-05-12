@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workify - Home Services Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Workify</h1>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#workers" class="nav-link">Workers</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="#" id="my-bookings-link">My Bookings</a></li>
+                    <li><a href="#" id="apply-worker-btn">Apply as Worker</a></li>
+                    <li><a href="#" id="admin-link">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>Find Reliable Home Service Experts</h2>
+            <p>Connect with verified plumbers, electricians, AC technicians and more at the click of a button.</p>
+            <div class="hero-buttons">
+                <button id="explore-btn">Explore Services</button>
+                <button id="apply-from-hero" class="btn-outline">Apply as Worker</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <div class="container">
+            <h2>Our Services</h2>
+            <p class="section-subtitle">Click on a service to find professionals</p>
+            <div class="services-grid" id="services-grid"></div>
+        </div>
+    </section>
+
+    <section id="workers" class="section">
+        <div class="container">
+            <h2>Verified Professionals</h2>
+            <div class="filters">
+                <input type="text" id="search-worker" placeholder="Search workers by name...">
+                <select id="filter-service">
+                    <option value="">All Services</option>
+                </select>
+            </div>
+            <div class="workers-grid" id="workers-grid"></div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2>About Workify</h2>
+            <p>Workify is a professional on-demand digital marketplace designed to solve the daily struggle of finding reliable home service experts in Pakistan.</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">💰</span>
+                    <h3>Standardized Rate Cards</h3>
+                    <p>Transparent pricing with upfront cost estimates based on platform guidelines.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">👥</span>
+                    <h3>Bidding/Choice Model</h3>
+                    <p>Compare multiple worker profiles, ratings, and choose the best fit for your budget.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🆘</span>
+                    <h3>24/7 Emergency Assistance</h3>
+                    <p>Dedicated category for urgent faults like electrical short circuits or water leakages.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📋</span>
+                    <h3>Digital Health Log</h3>
+                    <p>Tracks all repairs so you know when your AC was last serviced or tank cleaned.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">💳</span>
+                    <h3>Dual Payment Flexibility</h3>
+                    <p>Secure Online Payments (JazzCash/Easypaisa) and Cash on Delivery options.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">⚙️</span>
+                    <h3>Dynamic Pricing</h3>
+                    <p>Standardized pricing algorithms remove the bargaining culture from hiring.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-wrapper">
+                <form id="contact-form">
+                    <input type="text" id="contact-name" placeholder="Your Name" required>
+                    <input type="email" id="contact-email" placeholder="Your Email" required>
+                    <textarea id="contact-message" placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+                <div id="contact-feedback" class="feedback-message"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Workify. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Worker Application Modal -->
+    <div id="apply-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="apply-modal">&times;</span>
+            <h2>Apply as a Worker</h2>
+            <form id="apply-form">
+                <input type="text" id="apply-name" placeholder="Full Name" required>
+                <select id="apply-service" required>
+                    <option value="">Select Service</option>
+                </select>
+                <input type="number" id="apply-rate" placeholder="Your Rate (₨)" step="50" min="100" required>
+                <input type="text" id="apply-phone" placeholder="Phone Number" required>
+                <textarea id="apply-experience" placeholder="Describe your experience..." rows="3" required></textarea>
+                <button type="submit">Submit Application</button>
+            </form>
+            <div id="apply-feedback" class="feedback-message"></div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="booking-modal">&times;</span>
+            <h2>Book a Service</h2>
+            <div id="booking-worker-summary" class="booking-summary"></div>
+            <form id="booking-form">
+                <input type="text" id="booking-customer-name" placeholder="Your Full Name" required>
+                <input type="text" id="booking-customer-phone" placeholder="Phone Number (e.g. 03XX-XXXXXXX)" required>
+                <textarea id="booking-address" placeholder="Service Address" rows="3" required></textarea>
+                <div class="form-row">
+                    <input type="date" id="booking-date" required>
+                    <select id="booking-time" required>
+                        <option value="">Select Time Slot</option>
+                        <option value="09:00 - 11:00">09:00 - 11:00</option>
+                        <option value="11:00 - 13:00">11:00 - 13:00</option>
+                        <option value="13:00 - 15:00">13:00 - 15:00</option>
+                        <option value="15:00 - 17:00">15:00 - 17:00</option>
+                        <option value="17:00 - 19:00">17:00 - 19:00</option>
+                        <option value="19:00 - 21:00">19:00 - 21:00</option>
+                    </select>
+                </div>
+                <textarea id="booking-notes" placeholder="Additional notes (optional)" rows="2"></textarea>
+                <button type="submit">Confirm Booking</button>
+            </form>
+            <div id="booking-feedback" class="feedback-message"></div>
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="booking-confirm-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="booking-confirm-modal">&times;</span>
+            <div id="booking-receipt" class="receipt"></div>
+        </div>
+    </div>
+
+    <!-- My Bookings Section -->
+    <section id="my-bookings-section" class="section" style="display:none;">
+        <div class="container">
+            <h2>My Bookings</h2>
+            <div class="my-bookings-filters">
+                <input type="text" id="search-booking" placeholder="Search by worker name...">
+                <select id="filter-booking-status">
+                    <option value="">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+            <div id="my-bookings-list"></div>
+        </div>
+    </section>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="admin-modal">&times;</span>
+            <h2>Admin Login</h2>
+            <form id="admin-login-form">
+                <input type="text" id="admin-username" placeholder="Username" required>
+                <input type="password" id="admin-password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <div id="admin-message" class="feedback-message"></div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="modal">
+        <div class="modal-content dashboard-content">
+            <span class="close" data-modal="admin-dashboard">&times;</span>
+            <h2>Admin Dashboard</h2>
+            <div class="tabs">
+                <button class="tablink active" data-tab="pending-workers">Pending Workers (<span id="pending-count">0</span>)</button>
+                <button class="tablink" data-tab="approved-workers">Approved Workers (<span id="approved-count">0</span>)</button>
+                <button class="tablink" data-tab="bookings">Bookings (<span id="bookings-count">0</span>)</button>
+                <button class="tablink" data-tab="messages">Messages (<span id="messages-count">0</span>)</button>
+            </div>
+            <div id="pending-workers" class="tabcontent active"></div>
+            <div id="approved-workers" class="tabcontent"></div>
+            <div id="bookings" class="tabcontent"></div>
+            <div id="messages" class="tabcontent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
